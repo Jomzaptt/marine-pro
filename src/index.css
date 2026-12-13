@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/* SOLO MERIDIAN Structural System × 10B Naturalist Vellum Palette */
+:root {
+  --dna-bg: #F5F0E6;
+  --dna-surface: #FAF7F0;
+  --dna-surface-2: #E7DEC9;
+  --dna-ink: #241D15;
+  --dna-muted: #6E5F4B;
+  --dna-border: rgba(36, 29, 21, 0.24);
+  --dna-border-solid: #B8A88E;
+  --dna-accent: #8C3A23;
+  --dna-accent-text: #8C3A23;
+  --dna-on-accent: #FAF9F7;
+  --dna-accent-2: #21556B;
+  --dna-pop-bg: #8C3A23;
+  --dna-pop-ink: #FAF9F7;
+  --dna-anchor-bg: #241D15;
+  --dna-anchor-ink: #FAF7F0;
+  --dna-horizon: linear-gradient(90deg, #21556B 0%, #8C3A23 52%, #C88A3B 100%);
+
+  /* Matte Mineral Semantics */
+  --dna-success: #266146;
+  --dna-success-soft: #E0ECE4;
+  --dna-warning: #9A631A;
+  --dna-warning-soft: #F2E6D2;
+  --dna-danger: #A82834;
+  --dna-danger-soft: #F3DFE1;
+  --dna-info: #2F5878;
+  --dna-info-soft: #DFEAF2;
+
+  /* Typography */
+  --font-display: "Instrument Serif", "Noto Serif SC", Georgia, "Songti SC", serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Unified Single-TR 45° Chamfer */
+  --cut-xs: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  --cut-sm: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  --cut-md: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  --cut-lg: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+
+  /* Dual-Speed Zero-Bounce Motion */
+  --ease-shutter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 140ms;
+  --dur-macro: 340ms;
+  --dur-still: 110ms;
+
+  /* Layout & Z-Index */
+  --sidebar-width: 240px;
+  --inspector-width: 360px;
+  --topbar-height: 48px;
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Sparse Orthogonal Bottom-Layer Grid Watermark */
+  --dna-grid-line: rgba(36, 29, 21, 0.075);
+  --dna-grid-col: clamp(140px, 22vw, 240px);
+  --dna-grid-row: 160px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --cut-lg: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    --cut-md: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 110ms;
+    --dur-macro: 110ms;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--dna-bg);
+  color: var(--dna-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--dna-accent);
+  color: var(--dna-on-accent);
+}
+
+/* Typography Helpers */
+.dna-headline {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.dna-serif {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.dna-latin {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.dna-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dna-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single-TR 45° Chamfer & Continuous 1px Frame */
+.dna-cut-xs { clip-path: var(--cut-xs); }
+.dna-cut-sm { clip-path: var(--cut-sm); }
+.dna-cut-md { clip-path: var(--cut-md); }
+.dna-cut-lg { clip-path: var(--cut-lg); }
+
+@layer components {
+  .dna-frame {
+    padding: 1px;
+    background-color: var(--dna-border-solid);
+    transition: background-color var(--dur-micro) var(--ease-shutter);
+  }
+
+  .dna-frame-active {
+    padding: 1px;
+    background-color: var(--dna-accent);
+  }
+
+  .dna-frame:focus-within {
+    padding: 2px;
+    background-color: var(--dna-accent);
+  }
+
+  .dna-frame-inner {
+    background-color: var(--dna-surface);
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: background-color var(--dur-micro) var(--ease-shutter), color var(--dur-micro) var(--ease-shutter);
+  }
+}
+
+/* 0px Pure Rectangular Media Contrast */
+.dna-media-frame {
+  border-radius: 0 !important;
+  clip-path: none !important;
+  border: 1px solid var(--dna-border-solid);
+  background-color: var(--dna-surface-2);
+}
+
+/* Signature 2px Horizon Hairline (ONLY allowed gradient) */
+.dna-horizon-bar {
+  height: 2px;
+  width: 100%;
+  background: var(--dna-horizon);
+}
+
+/* Bottom-Layer Unbroken Orthogonal Grid Watermark */
+.dna-grid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-size: var(--dna-grid-col) var(--dna-grid-row);
+  background-position: center top;
+  background-image:
+    linear-gradient(to right, var(--dna-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dna-grid-line) 1px, transparent 1px);
+}
+
+/* Pigment Rules */
+.dna-dash {
+  width: 44px;
+  height: 4px;
+  background-color: var(--dna-accent);
+}
+
+.dna-rule-thick {
+  width: 100%;
+  height: 5px;
+  background-color: var(--dna-accent);
+}
+
+.dna-rule-thin {
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--dna-accent);
+}
+
+/* Micro / Macro Transitions */
+.dna-shutter {
+  transition: all var(--dur-micro) var(--ease-shutter);
+}
+
+.dna-fluid {
+  transition: all var(--dur-macro) var(--ease-fluid);
+}
+
+/* 6px Matte Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dna-border-solid);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dna-muted);
+}

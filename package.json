@@ -1,0 +1,29 @@
+{
+  "name": "pelagia-archive",
+  "private": true,
+  "version": "1.0.0",
+  "description": "沧溟博物志 · 海洋生物分类学树式知识网 (Pelagia Naturalist Archive)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "fetch-specimens": "node scripts/prefetch-specimens.mjs"
+  },
+  "dependencies": {
+    "d3-hierarchy": "^3.1.2",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/d3-hierarchy": "^3.1.7",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "~5.7.3",
+    "vite": "^6.2.0"
+  }
+}
